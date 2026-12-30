@@ -13,10 +13,10 @@
 2. **Student can review a complaint** — Rate complaints (1–5 stars) and post reviews.
 3. **Student can edit and delete their complaint** — Full edit & delete controls restricted to each student's own complaints.
 
-## Demo Student Accounts (password: 1234)
-- ilhan — Muhammad Ilhan
-- izhar — Izhar Hanafi
-- dam — Adam Zafri
-- putera — Putera Muhammad
+## Demo Student Accounts (password: `1234`)
+- `ilhan` — Muhammad Ilhan
+- `izhar` — Izhar Hanafi
+- `adam` — Adam Zafri
+- `putera` — Putera Muhammad
 
-> Note: Data is stored in each browser's localStorage so every user starts with the same sample complaints and saves their own changes locally.
+> Note: Data is stored in each browser's `localStorage` so every user starts with the same sample complaints and saves their own changes locally.
