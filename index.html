@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusVoice — Student Complaint System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== LOGIN / STUDENT SWITCHER ==================== -->
+  <section id="auth-view" class="auth-screen">
+    <div class="auth-bg-decor"></div>
+    <div class="auth-container">
+      <div class="auth-hero">
+        <div class="brand-badge">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/>
+          </svg>
+        </div>
+        <h1>CampusVoice</h1>
+        <p class="auth-subtitle">Student Complaint Management System</p>
+        <p class="auth-desc">
+          A clean student portal to submit campus complaints, post ratings &amp; reviews,
+          and easily edit or delete your own complaints anytime.
+        </p>
+
+        <div class="feature-list">
+          <div class="feature-item">
+            <span class="feature-num">01</span>
+            <span>Student can make a complaint</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-num">02</span>
+            <span>Student can review &amp; rate complaints</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-num">03</span>
+            <span>Student can edit and delete their complaint</span>
+          </div>
+        </div>
+
+        <div class="group-card">
+          <div class="group-card-title">Project Group Members</div>
+          <ol class="group-list">
+            <li>MUHAMMAD ILHAN</li>
+            <li>IZHAR HANAFI</li>
+            <li>ADAM ZAFRI</li>
+            <li>PUTERA MUHAMMAD</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-tabs" role="tablist">
+          <button id="tab-login" class="auth-tab active" type="button">Student Sign In</button>
+          <button id="tab-register" class="auth-tab" type="button">Register Student</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form" autocomplete="off">
+          <div class="field">
+            <label for="login-username">Username</label>
+            <input id="login-username" type="text" placeholder="e.g. ilhan, izhar, adam, putera" required />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" placeholder="Default: 1234" required />
+          </div>
+          <div id="login-error" class="form-error hidden"></div>
+          <button class="btn btn-primary btn-block" type="submit">Sign In</button>
+
+          <div class="demo-divider"><span>Quick Student Access</span></div>
+          <div class="demo-grid-2">
+            <button type="button" class="demo-btn role-student" data-demo-user="ilhan" data-demo-pass="1234">
+              <span class="demo-role">Student</span>
+              <span class="demo-name">Muhammad Ilhan</span>
+              <span class="demo-cred">ilhan / 1234</span>
+            </button>
+            <button type="button" class="demo-btn role-student" data-demo-user="izhar" data-demo-pass="1234">
+              <span class="demo-role">Student</span>
+              <span class="demo-name">Izhar Hanafi</span>
+              <span class="demo-cred">izhar / 1234</span>
+            </button>
+            <button type="button" class="demo-btn role-student" data-demo-user="adam" data-demo-pass="1234">
+              <span class="demo-role">Student</span>
+              <span class="demo-name">Adam Zafri</span>
+              <span class="demo-cred">adam / 1234</span>
+            </button>
+            <button type="button" class="demo-btn role-student" data-demo-user="putera" data-demo-pass="1234">
+              <span class="demo-role">Student</span>
+              <span class="demo-name">Putera Muhammad</span>
+              <span class="demo-cred">putera / 1234</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form hidden" autocomplete="off">
+          <div class="field">
+            <label for="reg-name">Full Name</label>
+            <input id="reg-name" type="text" placeholder="e.g. Aina Sofea" required />
+          </div>
+          <div class="field">
+            <label for="reg-code">Student ID</label>
+            <input id="reg-code" type="text" placeholder="e.g. STU2026099" required />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="reg-username">Username</label>
+              <input id="reg-username" type="text" placeholder="Choose username" required />
+            </div>
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <input id="reg-password" type="password" placeholder="Min. 4 chars" required minlength="4" />
+            </div>
+          </div>
+          <div id="register-error" class="form-error hidden"></div>
+          <button class="btn btn-primary btn-block" type="submit">Create Student Account</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN STUDENT APP ==================== -->
+  <div id="app-view" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <div class="brand-badge sm">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="topbar-title">CampusVoice</div>
+            <div class="topbar-sub">Student Complaint System</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="btn-group-info" class="icon-btn" type="button" title="Group Members & Reset">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+            </svg>
+          </button>
+          <div class="user-chip">
+            <span id="user-name-label" class="user-name">Student</span>
+            <span class="pill role-STUDENT">STUDENT</span>
+          </div>
+          <button id="btn-logout" class="btn btn-outline-light btn-sm" type="button">Switch Student</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Greeting + CTA -->
+      <section class="hero-strip">
+        <div>
+          <h2 id="greeting-title">Welcome back</h2>
+          <p id="greeting-subtitle">Submit a new complaint, review complaints from peers, or edit and delete your own.</p>
+        </div>
+        <div class="hero-cta">
+          <button id="btn-open-new-complaint" class="btn btn-primary" type="button">
+            + Make Complaint
+          </button>
+        </div>
+      </section>
+
+      <!-- KPI Row -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">All Complaints</div>
+          <div id="kpi-total" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card kpi-blue">
+          <div class="kpi-label">My Complaints</div>
+          <div id="kpi-mine" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card kpi-amber">
+          <div class="kpi-label">Pending</div>
+          <div id="kpi-pending" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card kpi-green">
+          <div class="kpi-label">Total Reviews</div>
+          <div id="kpi-reviews" class="kpi-value">0</div>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-panel">
+        <div class="filter-top-row">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+            <input id="complaint-search" type="search" placeholder="Search complaints by title, description, or location..." />
+          </div>
+
+          <select id="complaint-category-filter" class="select-input" aria-label="Filter by category">
+            <option value="All">All Categories</option>
+            <option value="Facilities">Facilities</option>
+            <option value="IT / Wi-Fi">IT / Wi-Fi</option>
+            <option value="Academic">Academic</option>
+            <option value="Cafeteria">Cafeteria</option>
+            <option value="Hostel">Hostel</option>
+            <option value="Transport">Transport</option>
+            <option value="Safety">Safety</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <button id="btn-reset-filters" class="btn btn-ghost btn-sm" type="button">Reset</button>
+        </div>
+
+        <div class="chip-rows">
+          <div class="chip-group" id="complaint-scope-chips">
+            <button class="chip active" data-value="All" type="button">All Complaints</button>
+            <button class="chip" data-value="MY" type="button">My Complaints (Edit / Delete)</button>
+            <button class="chip" data-value="Pending" type="button">Pending</button>
+            <button class="chip" data-value="In Review" type="button">In Review</button>
+            <button class="chip" data-value="Resolved" type="button">Resolved</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-meta">
+        <span id="complaint-count-label">Showing 0 complaints</span>
+      </div>
+
+      <div id="complaint-list" class="complaint-grid"></div>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: MAKE / EDIT COMPLAINT ==================== -->
+  <div id="modal-complaint-form" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="complaint-form-heading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="complaint-form-heading">Make a Complaint</h3>
+          <p id="complaint-form-sub">Provide clear details about the issue you want to report.</p>
+        </div>
+        <button class="modal-close" data-close-modal="modal-complaint-form" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="complaint-form" class="modal-body">
+        <input id="form-complaint-id" type="hidden" value="" />
+        <div class="field">
+          <label for="comp-title">Complaint Title *</label>
+          <input id="comp-title" type="text" placeholder="e.g. Wi-Fi keeps disconnecting in Library Level 3" maxlength="100" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="comp-category">Category *</label>
+            <select id="comp-category" class="select-input full" required>
+              <option value="Facilities">Facilities</option>
+              <option value="IT / Wi-Fi">IT / Wi-Fi</option>
+              <option value="Academic">Academic</option>
+              <option value="Cafeteria">Cafeteria</option>
+              <option value="Hostel">Hostel</option>
+              <option value="Transport">Transport</option>
+              <option value="Safety">Safety</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="comp-priority">Priority *</label>
+            <select id="comp-priority" class="select-input full" required>
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="comp-location">Location / Room / Subject</label>
+          <input id="comp-location" type="text" placeholder="e.g. Block B, Lab 2" />
+        </div>
+        <div class="field">
+          <label for="comp-desc">Description *</label>
+          <textarea id="comp-desc" rows="4" placeholder="Describe the complaint clearly..." required></textarea>
+        </div>
+        <label class="checkbox-row">
+          <input id="comp-anon" type="checkbox" />
+          <span>Hide my name publicly on this complaint (you can still edit &amp; delete it)</span>
+        </label>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close-modal="modal-complaint-form" type="button">Cancel</button>
+          <button id="btn-submit-complaint-form" class="btn btn-primary" type="submit">Submit Complaint</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: COMPLAINT DETAIL & REVIEWS ==================== -->
+  <div id="modal-detail" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div class="detail-header-badges" id="detail-badges"></div>
+        <button class="modal-close" data-close-modal="modal-detail" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h3 id="detail-title" class="detail-title">Complaint Title</h3>
+        <div id="detail-meta" class="detail-meta"></div>
+        <p id="detail-desc" class="detail-desc"></p>
+
+        <!-- Owner Edit / Delete Bar -->
+        <div id="detail-owner-actions" class="owner-action-bar hidden">
+          <span class="owner-label">This is your complaint</span>
+          <div class="owner-btns">
+            <button id="btn-detail-edit" class="btn btn-outline btn-sm" type="button">✎ Edit Complaint</button>
+            <button id="btn-detail-delete" class="btn btn-danger-outline btn-sm" type="button">Delete Complaint</button>
+          </div>
+        </div>
+
+        <!-- Reviews Section -->
+        <div class="reviews-section">
+          <div class="reviews-header">
+            <h4>Student Reviews &amp; Ratings</h4>
+            <div id="detail-rating-summary" class="rating-summary">No ratings yet</div>
+          </div>
+
+          <form id="add-review-form" class="composer-box">
+            <div class="composer-top">
+              <span class="composer-label">Your Rating:</span>
+              <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Rate from 1 to 5 stars">
+                <button type="button" class="star-btn" data-star="1" aria-label="1 star">★</button>
+                <button type="button" class="star-btn" data-star="2" aria-label="2 stars">★</button>
+                <button type="button" class="star-btn" data-star="3" aria-label="3 stars">★</button>
+                <button type="button" class="star-btn" data-star="4" aria-label="4 stars">★</button>
+                <button type="button" class="star-btn" data-star="5" aria-label="5 stars">★</button>
+                <span id="star-label" class="star-label">Select stars (optional)</span>
+              </div>
+            </div>
+            <div class="composer-input-row">
+              <textarea id="review-input" rows="2" placeholder="Write your review or feedback about this complaint..." required></textarea>
+              <button class="btn btn-primary" type="submit">Post Review</button>
+            </div>
+          </form>
+
+          <div id="detail-reviews-list" class="detail-comments-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GROUP INFO ==================== -->
+  <div id="modal-group" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="group-heading">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="group-heading">Group Members &amp; Info</h3>
+        <button class="modal-close" data-close-modal="modal-group" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="about-title">Student Complaint Management System (CampusVoice)</p>
+        <div class="group-card light">
+          <ol class="group-list">
+            <li>MUHAMMAD ILHAN</li>
+            <li>IZHAR HANAFI</li>
+            <li>ADAM ZAFRI</li>
+            <li>PUTERA MUHAMMAD</li>
+          </ol>
+        </div>
+        <div class="about-accounts">
+          <div class="about-sub">Student Demo Accounts</div>
+          <div class="acct-row"><span>Muhammad Ilhan</span><code>ilhan / 1234</code></div>
+          <div class="acct-row"><span>Izhar Hanafi</span><code>izhar / 1234</code></div>
+          <div class="acct-row"><span>Adam Zafri</span><code>adam / 1234</code></div>
+          <div class="acct-row"><span>Putera Muhammad</span><code>putera / 1234</code></div>
+        </div>
+        <div class="modal-footer spread">
+          <button id="btn-reset-demo-data" class="btn btn-danger-outline btn-sm" type="button">Reset Demo Data</button>
+          <button class="btn btn-primary btn-sm" data-close-modal="modal-group" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
